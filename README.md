@@ -4,57 +4,38 @@
 
 Graduation Project I · Syrian Private University · 2026–2027
 
-Vanta checks repository settings against a versioned policy. Each assessment retains the evidence behind its verdict. A reviewer can trace a finding. An evaluator can request a plan and run another assessment after an operator changes GitHub settings. The planner does not apply the changes.
+[**Seminar II presentation** (PPTX, 22 slides)](docs/graduation-i/Vanta-Seminar-II.pptx) · [**Project report** (PDF, 79 pages)](docs/graduation-i/Vanta-Report.pdf) · [**Source code**](src) · [**Tests**](tests)
 
-## Graduation Project I report
+Vanta checks GitHub repository settings against a versioned security policy. For example, if a policy requires two approvals before merging, Vanta checks which rules apply to the branch and records the evidence behind its verdict. If missing evidence could change the verdict, the result is inconclusive.
 
-**[Read the English report (PDF, 79 pages)](docs/graduation-i/Vanta-Report.pdf)**
+Vanta proposes changes for an operator to review and apply in GitHub. A new assessment verifies whether the change resolved the finding.
 
-The report covers the control model, architecture, database schemas, inference and repair planning. Chapter 5 distinguishes the live GitHub observations from controlled experiments. Appendix A lists the 24 baseline judgments. Appendix B maps the 28 requirements to evidence and limitations. Appendix C links to selected tests in the [submitted source snapshot](https://github.com/omar-Al-Assaf/github-security-audit/tree/63a87d02b72d8f41006e7eb28c6748a4aa261002).
+## Where to start
 
-## Source and verification
+The presentation follows the approval requirement from assessment to recheck. Slides 12–14 explain the two repair planners. Slides 20–22 contain the database and class diagrams. Chapter 5 of the report separates live GitHub observations from controlled experiments.
 
-This submission contains the application and test sources from development revision **e58e869**. The first seminar documents below describe the earlier design stage.
+| Component | Implementation |
+| --- | --- |
+| [Web](src/Vanta.Web) | Sign-in, organisation membership, assessment requests and reports |
+| [Worker](src/Vanta.Worker) | Background jobs, evidence collection and [planning for user permissions](src/Vanta.Worker/RepairPlanner.cs) |
+| [GitHub](src/Vanta.GitHub) | GitHub API access, branch identification and [approval evaluation](src/Vanta.GitHub/PullRequestApprovalCheck.cs) |
+| [Persistence](src/Vanta.Persistence) | PostgreSQL schemas, job leases, result history and [planning across policy controls](src/Vanta.Persistence/PolicyRepairPlanner.cs) |
 
-| Location | Responsibility |
-|---|---|
-| [Web](src/Vanta.Web) | Authentication, organisation workspace, assessments and reports |
-| [Worker](src/Vanta.Worker) | Job processing, evidence collection and operation-level planning |
-| [GitHub](src/Vanta.GitHub) | GitHub API access, target checks and control evaluation |
-| [Persistence](src/Vanta.Persistence) | PostgreSQL schemas, job leases, publication, history and joint planning |
-| [Tests](tests) | Evaluator, planner, persistence and application tests |
-| [Deployment files](deploy) | PostgreSQL recovery scripts and nginx log configuration |
+Appendix C links to the [source revision evaluated in the report](https://github.com/omar-Al-Assaf/github-security-audit/tree/63a87d02b72d8f41006e7eb28c6748a4aa261002).
 
-### Build and test
+## Build and test
 
-Use the .NET 10 SDK from the repository root.
+Run these commands from the repository root with the .NET 10 SDK.
 
-~~~sh
+```sh
 dotnet build Vanta.slnx -c Release
 dotnet test Vanta.slnx -c Release --no-build
-~~~
+```
 
-For the full database suite, set VANTA_POSTGRES_TEST_CONNECTION to a **disposable local PostgreSQL** connection and VANTA_POSTGRES_PROVISION_TEST to 1 in the test process. Provisioning tests create databases and roles. Use an isolated cluster with the required privileges and supply credentials to child connections as well. Never point the suite at a shared or production database. Without this configuration some tests are skipped.
+Database tests require an isolated, disposable PostgreSQL cluster. Set `VANTA_POSTGRES_TEST_CONNECTION` in the test process. To include provisioning tests, set `VANTA_POSTGRES_PROVISION_TEST=1` and supply credentials that also work for child connections. These tests create databases and roles. Never run them against a shared or production cluster. Some tests are skipped without this configuration.
 
-Running the application also requires a configured GitHub App, authentication credentials, separate database roles and application secrets. No live credentials or database dumps are included.
+Running the application requires a GitHub App, authentication credentials, separate database roles and application secrets. The [deployment directory](deploy) contains PostgreSQL recovery scripts and an nginx logging configuration.
 
-<div dir="rtl">
+## Seminar I archive
 
-## السمينار الأول والتقرير المرحلي
-
-النسخ المراجعة بتاريخ 28 أكتوبر 2026:
-
-| الوثيقة | نسخة القراءة | النسخة القابلة للتعديل |
-|---|---|---|
-| السمينار الأول، 21 شريحة | [PDF](docs/seminar-1/GitHub_Security_Seminar_21_Slides.pdf) | [PowerPoint](docs/seminar-1/GitHub_Security_Seminar_21_Slides.pptx) |
-| التقرير المرحلي الأول | [PDF](docs/seminar-1/GitHub_Security_Report_Part1.pdf) | [Word](docs/seminar-1/GitHub_Security_Report_Part1.docx) |
-
-تتضمن ملاحظات PowerPoint شرحًا عربيًا أوسع للدراسات وللنقاط المعروضة. التقرير مكتوب بالإنجليزية، ويتضمن المعمارية ومسار التقييم ومخطط Gantt والمراجع.
-
-## المواد البحثية
-
-راجع [فهرس الدراسات ومذكرات المراجعة](docs/research/README.md). تتوافر المذكرات بصيغتي PDF وHTML، وتضم روابط المصادر الأصلية وحدود النتائج والأمثلة التعليمية.
-
-نشتق المتطلبات والتصميم من فهم المشكلة والمقارنة بالأعمال السابقة، ونميّز في الوثائق بين المقترح والمنفذ والمتحقق منه.
-
-</div>
+The [first presentation](docs/seminar-1/GitHub_Security_Seminar_21_Slides.pdf) and [interim report](docs/seminar-1/GitHub_Security_Report_Part1.pdf) describe the initial design. The [archive](docs/seminar-1) also contains the editable files.
