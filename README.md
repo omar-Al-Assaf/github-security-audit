@@ -4,7 +4,13 @@
 
 Graduation Project I · Syrian Private University · 2026–2027
 
-Vanta checks repository settings against a versioned policy. Each assessment retains the evidence behind its verdict. A reviewer can trace a finding, consider a proposed change and request another assessment after an operator changes GitHub settings. The planner does not apply the changes.
+Vanta checks repository settings against a versioned policy. Each assessment retains the evidence behind its verdict. A reviewer can trace a finding. An evaluator can request a plan and run another assessment after an operator changes GitHub settings. The planner does not apply the changes.
+
+## Graduation Project I report
+
+**[Read the English report (PDF, 79 pages)](docs/graduation-i/Vanta-Report.pdf)**
+
+The report covers the control model, architecture, database schemas, inference and repair planning. Chapter 5 distinguishes the live GitHub observations from controlled experiments. Appendix A lists the 24 baseline judgments. Appendix B maps the 28 requirements to evidence and limitations. Appendix C links to selected tests in the [submitted source snapshot](https://github.com/omar-Al-Assaf/github-security-audit/tree/63a87d02b72d8f41006e7eb28c6748a4aa261002).
 
 ## Source and verification
 
