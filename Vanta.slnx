@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vanta.GitHub/Vanta.GitHub.csproj" />
+    <Project Path="src/Vanta.Persistence/Vanta.Persistence.csproj" />
+    <Project Path="src/Vanta.Worker/Vanta.Worker.csproj" />
+    <Project Path="src/Vanta.Web/Vanta.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vanta.GitHub.Tests/Vanta.GitHub.Tests.csproj" />
+    <Project Path="tests/Vanta.Persistence.Tests/Vanta.Persistence.Tests.csproj" />
+    <Project Path="tests/Vanta.Worker.Tests/Vanta.Worker.Tests.csproj" />
+  </Folder>
+</Solution>
